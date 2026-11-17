@@ -53,7 +53,7 @@ BOARD_RAMDISK_USE_LZ4 := true
 
 TARGET_KERNEL_CLANG_VERSION := r530567
 TARGET_KERNEL_SOURCE := kernel/xiaomi/gauguin
-TARGET_KERNEL_CONFIG := gauguin_defconfig
+TARGET_KERNEL_CONFIG := vendor/lito-perf_defconfig vendor/xiaomi/gauguin.config vendor/xiaomi/bakasu.config
 
 # Platform
 TARGET_BOARD_PLATFORM := lito
@@ -187,3 +187,6 @@ WPA_SUPPLICANT_VERSION := VER_0_8_X
 
 # Inherit from the proprietary version
 include vendor/xiaomi/gauguin/BoardConfigVendor.mk
+
+# MiuiCamera
+-include vendor/miuicamera-sweet/BoardConfig.mk

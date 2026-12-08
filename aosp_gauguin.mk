@@ -17,6 +17,9 @@ TARGET_SUPPORTS_QUICK_TAP := false
 # No background blur
 TARGET_SUPPORTS_BLUR := false
 
+# Release keys (same set as the crDroid gauguin builds)
+PIXELOS_SIGNING_KEYS := vendor/aosp/signing/keys-gauguin
+
 # Inherit some common PixelOS stuff.
 $(call inherit-product, vendor/aosp/config/common_full_phone.mk)
 

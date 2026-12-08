@@ -57,3 +57,9 @@ wifi.interface=wlan0
 
 # Vendor
 ro.vendor.qti.va_aosp.support=1
+
+# Play Integrity
+# Leave GMS spoofing and key attestation to a root module: PixelOS's own
+# key attestation block breaks its keybox attestation (even BASIC fails)
+persist.sys.pihooks.disable.gms_key_attestation_block=true
+persist.sys.pihooks.disable.gms_props=true

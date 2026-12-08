@@ -1,0 +1,20 @@
+//
+// SPDX-FileCopyrightText: 2022 The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+// camera.qcom NEEDS libmegface.so and libMegviiFacepp-0.5.2.so. PixelOS dropped
+// these stubs from hardware/xiaomi because ParanoidSense ships a system
+// libmegface module, so the vendor one gets a unique module name.
+
+cc_library_shared {
+    name: "libMegviiFacepp-0.5.2",
+    vendor: true,
+    srcs: ["megvii.c"],
+}
+
+cc_library_shared {
+    name: "libmegface_vendor",
+    stem: "libmegface",
+    vendor: true,
+}

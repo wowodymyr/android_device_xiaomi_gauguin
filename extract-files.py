@@ -42,6 +42,7 @@ lib_fixups: lib_fixups_user_type = {
         'vendor.qti.hardware.fm@1.0',
         'vendor.qti.imsrtpservice@3.0',
     ): lib_fixup_vendor_suffix,
+    'libmegface': lib_fixup_vendor_suffix,
 }
 
 blob_fixups: blob_fixups_user_type = {
@@ -55,8 +56,9 @@ blob_fixups: blob_fixups_user_type = {
         .add_line_if_missing('gettid: 1'),
     'vendor/lib64/camera/components/com.mi.node.watermark.so': blob_fixup()
         .add_needed('libpiex_shim.so'),
-    # Allocate sizeof(android::GraphicBuffer) of the current libui (3376)
-    # instead of the A12 one (256) before constructing it in place
+    # Allocate 3376 bytes (sizeof(android::GraphicBuffer) on A17) instead of
+    # the A12 256 before constructing it in place; A15 needs 256, so this
+    # only over-allocates there
     'vendor/lib64/camera/components/com.vidhance.node.eis.so': blob_fixup()
         .binary_regex_replace(b'\x02\x20\x80\x52', b'\x02\xa6\x81\x52'),
     ('vendor/lib64/libarcsoft_hta.so', 'vendor/lib64/libarcsoft_hdrplus_hvx_stub.so', 'vendor/lib64/libarcsoft_super_night_raw.so', 'vendor/lib64/libmialgo_rfs.so', 'vendor/lib64/libMIAIHDRhvx_interface.so'): blob_fixup()

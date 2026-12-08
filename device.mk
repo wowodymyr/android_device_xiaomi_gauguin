@@ -27,6 +27,10 @@ $(call inherit-product, hardware/qcom-caf/common/common.mk)
 DEVICE_PACKAGE_OVERLAYS += \
     $(LOCAL_PATH)/overlay-lineage
 
+# Dexpreopt
+PRODUCT_DEXPREOPT_SPEED_APPS += \
+    Settings
+
 PRODUCT_PACKAGES += \
     GauguinCarrierConfigOverlay \
     GauguinFrameworksOverlay \
